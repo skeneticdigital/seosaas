@@ -1,0 +1,15 @@
+{
+  "name": "skenetic-seo-intelligence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private AI-Powered SEO Management & Strategy SaaS for Skenetic Digital",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "db:migrate": "npm run db:migrate --prefix backend",
+    "db:seed": "npm run db:seed --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
