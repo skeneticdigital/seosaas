@@ -1,10 +1,12 @@
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
+import helmetPkg from 'helmet';
 import cookieParser from 'cookie-parser';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { env } from './config/env.js';
 import { testDbConnection } from './db/pool.js';
+
+const helmet = (helmetPkg as any).default ?? helmetPkg;
 
 import authRoutes from './routes/auth.routes.js';
 import adminRoutes from './routes/admin.routes.js';
@@ -66,6 +68,10 @@ app.use((err: Error, _req: express.Request, res: express.Response, _next: expres
   res.status(500).json({ error: 'Internal server error.' });
 });
 
-app.listen(env.PORT, () => {
-  console.log(`[Skenetic SEO API] Running on http://localhost:${env.PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(env.PORT, () => {
+    console.log(`[Skenetic SEO API] Running on http://localhost:${env.PORT}`);
+  });
+}
+
+export default app;
