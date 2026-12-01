@@ -1,9 +1,11 @@
-import OpenAI from 'openai';
+import OpenAIPkg from 'openai';
 import { env } from '../config/env.js';
 import { pool } from '../db/pool.js';
 
-let openaiClient: OpenAI | null = null;
-function getOpenAI(): OpenAI | null {
+const OpenAI = (OpenAIPkg as any).default ?? OpenAIPkg;
+
+let openaiClient: any = null;
+function getOpenAI(): any {
   if (!env.OPENAI_API_KEY) return null;
   if (!openaiClient) {
     openaiClient = new OpenAI({ apiKey: env.OPENAI_API_KEY });

@@ -1,8 +1,10 @@
 import { Router } from 'express';
-import PDFDocument from 'pdfkit';
+import PDFDocumentPkg from 'pdfkit';
 import { pool } from '../db/pool.js';
 import { requireAuth } from '../middleware/auth.js';
 import { generateNextMonthStrategy } from '../services/aiSpecialist.service.js';
+
+const PDFDocument = (PDFDocumentPkg as any).default ?? PDFDocumentPkg;
 
 const router = Router();
 router.use(requireAuth);
