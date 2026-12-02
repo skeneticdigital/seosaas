@@ -39,20 +39,50 @@ export function ReportsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Monthly Performance &amp; PDF Reports</h1>
-          <p className="text-sm text-slate-500">Generate monthly SEO performance summaries, next-month AI strategies, and Skenetic Digital branded PDFs.</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <select value={selectedId} onChange={(e) => setSelectedId(e.target.value)} className="px-3 py-2 text-sm border border-slate-300 rounded-md bg-white">
-            {websites.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+      <div>
+        <h1 className="text-2xl font-semibold text-slate-900">Monthly Performance &amp; PDF Reports</h1>
+        <p className="text-sm text-slate-500 mt-1">
+          Generate monthly SEO performance summaries, next-month AI strategies, and Skenetic Digital branded PDFs.
+        </p>
+      </div>
+
+      <div className="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap items-end gap-4">
+        <div className="flex flex-col gap-1 min-w-[220px] flex-1 max-w-xs">
+          <label className="text-xs font-medium text-slate-600">Select Website</label>
+          <select
+            value={selectedId}
+            onChange={(e) => setSelectedId(e.target.value)}
+            className="px-3 py-2 text-sm border border-slate-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+          >
+            {websites.length === 0 ? (
+              <option value="">No websites added yet</option>
+            ) : (
+              websites.map((w) => (
+                <option key={w.id} value={w.id}>
+                  {w.name}
+                </option>
+              ))
+            )}
           </select>
-          <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} className="px-3 py-2 text-sm border border-slate-300 rounded-md bg-white" />
-          <button onClick={handleGenerate} disabled={!selectedId || generating} className="px-4 py-2 bg-slate-950 text-white text-sm rounded-md">
-            {generating ? 'Generating...' : 'Generate Monthly Report'}
-          </button>
         </div>
+
+        <div className="flex flex-col gap-1">
+          <label className="text-xs font-medium text-slate-600">Report Month</label>
+          <input
+            type="month"
+            value={month}
+            onChange={(e) => setMonth(e.target.value)}
+            className="px-3 py-2 text-sm border border-slate-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+        </div>
+
+        <button
+          onClick={handleGenerate}
+          disabled={!selectedId || generating}
+          className="px-4 py-2 bg-slate-950 hover:bg-slate-800 text-white text-sm font-medium rounded-md disabled:opacity-50"
+        >
+          {generating ? 'Generating...' : 'Generate Monthly Report'}
+        </button>
       </div>
 
       {selectedId && (

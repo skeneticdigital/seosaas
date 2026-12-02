@@ -54,8 +54,12 @@ export function AnalyticsPage() {
           <h1 className="text-2xl font-semibold text-slate-900">Google Search Console &amp; GA4</h1>
           <p className="text-sm text-slate-500">Connect official Google APIs via OAuth 2.0. Only real synced data is displayed.</p>
         </div>
-        <select value={selectedId} onChange={(e) => setSelectedId(e.target.value)} className="px-3 py-2 text-sm border border-slate-300 rounded-md bg-white">
-          {websites.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+        <select value={selectedId} onChange={(e) => setSelectedId(e.target.value)} className="min-w-[220px] px-3 py-2 text-sm border border-slate-300 rounded-md bg-white">
+          {websites.length === 0 ? (
+            <option value="">No websites added yet</option>
+          ) : (
+            websites.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)
+          )}
         </select>
       </div>
 
