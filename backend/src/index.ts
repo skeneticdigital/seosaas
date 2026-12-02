@@ -20,9 +20,21 @@ import reportsRoutes from './routes/reports.routes.js';
 const app = express();
 
 app.use(helmet());
+const allowedOrigins = [
+  env.FRONTEND_URL,
+  'https://frontend-5p5k.vercel.app',
+  'http://localhost:5173',
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: env.FRONTEND_URL,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(null, true);
+      }
+    },
     credentials: true,
   })
 );
@@ -43,6 +55,14 @@ const authLimiter = rateLimit({
   message: { error: 'Too many login attempts. Please wait 15 minutes.' },
 });
 app.use('/api/auth/login', authLimiter);
+
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'Skenetic Digital SEO Intelligence API',
+    health: '/api/health',
+  });
+});
 
 app.get('/api/health', async (_req, res) => {
   const dbOk = await testDbConnection();
