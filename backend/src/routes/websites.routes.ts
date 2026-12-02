@@ -33,13 +33,12 @@ router.get('/', async (_req, res) => {
   try {
     const [rows] = await pool.query<any[]>(`
       SELECT w.*,
-        t.detected_platform, t.platform_confidence, t.frontend_tech,
+        (SELECT t.detected_platform FROM website_technology t WHERE t.website_id = w.id ORDER BY t.detected_at DESC LIMIT 1) AS detected_platform,
+        (SELECT t.platform_confidence FROM website_technology t WHERE t.website_id = w.id ORDER BY t.detected_at DESC LIMIT 1) AS platform_confidence,
+        (SELECT t.frontend_tech FROM website_technology t WHERE t.website_id = w.id ORDER BY t.detected_at DESC LIMIT 1) AS frontend_tech,
         (SELECT COUNT(*) FROM seo_issues i WHERE i.website_id = w.id AND i.status != 'Completed') AS open_issues,
         (SELECT COUNT(*) FROM seo_tasks st WHERE st.website_id = w.id AND st.status != 'Completed') AS pending_tasks
       FROM websites w
-      LEFT JOIN website_technology t ON t.id = (
-        SELECT id FROM website_technology WHERE website_id = w.id ORDER BY detected_at DESC LIMIT 1
-      )
       WHERE w.status != 'archived'
       ORDER BY w.created_at DESC
     `);
